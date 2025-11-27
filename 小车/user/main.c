@@ -13,10 +13,15 @@ int main(void)
 {
 	OLED_Init();
 	KEY_Init();
+	motor_Init();
+	speed2_Init();
+	pwm_Init();
+	speed_Init();
     OLED_ShowString(1,2,"speed");
 	OLED_ShowString(2,2,"start");
 	int chose=1,space=1;
 	int a;
+	float speed=50;
      while(1)
     {
 		a=K_G();
@@ -36,5 +41,15 @@ int main(void)
 			OLED_ShowString(1,15,"E");
 		}else{OLED_ShowString(1,15," ");}
 		OLED_ShowString(chose,1,">");
+		OLED_ShowNum(1,10,speed,4);
+		if(space==2&&chose==1)
+        {
+			if(a==1){speed+=5;}
+		}
+		if(space==2&&chose==2)
+        {
+			motora_speed(speed);
+			motorb_speed(speed);
+		}
 	}
 }
