@@ -38,3 +38,4 @@
 .\objects\main.o: .\h\serial.h
 .\objects\main.o: C:\keil\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\main.o: C:\keil\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\main.o: .\delay\timer.h

@@ -2,7 +2,6 @@
 #include "pwm.h"
 #include "pid.h"
 #include "OLED.h"
-PID_HandleTypeDef pid2; 
 void motor_Init(void)
 {
 
@@ -14,7 +13,6 @@ void motor_Init(void)
 	a_InitSstructure.GPIO_Pin=GPIO_Pin_12| GPIO_Pin_13|GPIO_Pin_14| GPIO_Pin_15;
 	a_InitSstructure.GPIO_Speed=GPIO_Speed_50MHz;
 	GPIO_Init(GPIOB, &a_InitSstructure);
-	PID_Init(&pid2,1.0f,0.1f,0.0f,50.0f);
 }
 
 void motora_speed(int speed)
