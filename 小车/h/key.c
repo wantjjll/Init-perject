@@ -43,8 +43,6 @@ uint8_t red1_G(void)
 	uint8_t a=0;
 	if(GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_11)==0)
 	{
-		Delay_ms(5);
-		while(GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_11)==0);
 		a=1;
 	}
 	return a;
@@ -55,8 +53,6 @@ uint8_t red2_G(void)
 	uint8_t a=0;
 	if(GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_12)==0)
 	{
-		Delay_ms(5);
-		while(GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_12)==0);
 		a=1;
 	}
 	return a;

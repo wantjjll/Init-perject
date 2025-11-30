@@ -17,7 +17,7 @@ void pwm_Init(void)
 	a_Initstructure.TIM_ClockDivision=TIM_CKD_DIV1;
 	a_Initstructure.TIM_CounterMode=TIM_CounterMode_Up;
 	a_Initstructure.TIM_Period=100-1;
-	a_Initstructure.TIM_Prescaler=36-1;
+	a_Initstructure.TIM_Prescaler=72-1;
 	a_Initstructure.TIM_RepetitionCounter=0;
 	TIM_TimeBaseInit(TIM2,&a_Initstructure);
 	

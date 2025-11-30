@@ -1,7 +1,6 @@
 #include "stm32f10x.h"       // Device header
 
-#define ppr 2500
-#define time 0.1f
+
 
 void speed_Init(void)
 {
@@ -70,38 +69,22 @@ void speed2_Init(void)
 	
 }
 
-int c=0;
 float speed1_get(void)
 {
    int a= TIM_GetCounter(TIM3);
+	static int c=0;
 	int d=a-c;
 	c=a;
-   float speed=(float)d;
-	return (speed)/(ppr*time);
-}
-
-int16_t angle1_get(void)
-{
-    int16_t a = TIM_GetCounter(TIM3);
-	float cnt=(float)a;
-    int angle ;  // 计算角度（度）
-	angle=(float)cnt / ppr * 360.0f;
-	
-    return angle;
+   float speed=(float)d*4;
+	return (speed);
 }
 
 int16_t speed2_get(void)
 {
    int a= TIM_GetCounter(TIM1);
-   float speed=(float)a;
-	return (speed)/(ppr*time);
-}
-
-int16_t angle2_get(void)
-{
-    int16_t a = TIM_GetCounter(TIM1);
-	float cnt=(float)a;
-    int angle ;  // 计算角度（度）
-	angle=-(float)cnt / ppr * 360.0f;
-    return angle;
+	static int c=0;
+	int d=a-c;
+	c=a;
+   float speed=(float)d*4;
+	return (speed);
 }
